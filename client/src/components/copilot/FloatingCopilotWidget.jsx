@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { copilotService } from "../../services/copilotService";
 import { formatINR } from "../../utils/formatCurrency";
+import CalculationTrace from "./CalculationTrace";
 
 const SUGGESTED_QUESTIONS = [
   "What is my current cash runway?",
@@ -68,6 +69,7 @@ export default function FloatingCopilotWidget() {
             role: "assistant",
             content: res.data?.answer || res.data?.message || "I evaluated your financial data.",
             toolsUsed: res.data?.toolCalls || [],
+            traces: res.data?.traces || [],
           },
         ]);
       }
@@ -136,15 +138,18 @@ export default function FloatingCopilotWidget() {
                 >
                   <p className="whitespace-pre-line">{m.content}</p>
 
+                  {/* Calculation Trace under every answer */}
+                  <CalculationTrace traces={m.traces} toolCalls={m.toolsUsed} compact />
+
                   {/* Tool Badges */}
-                  {m.toolsUsed?.length > 0 && (
+                  {m.toolsUsed?.length > 0 && !(m.traces?.length > 0) && (
                     <div className="mt-2 pt-2 border-t border-[var(--border)] flex flex-wrap gap-1">
                       {m.toolsUsed.map((t, tidx) => (
                         <span
                           key={tidx}
                           className="px-1.5 py-0.5 rounded-md bg-indigo-500/10 text-indigo-500 text-[9px] font-mono font-bold"
                         >
-                          {t}
+                          {typeof t === "string" ? t : t?.name}
                         </span>
                       ))}
                     </div>

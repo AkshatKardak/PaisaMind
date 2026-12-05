@@ -251,34 +251,57 @@ const calculateRecommendedTaxReserve = async ({
 /**
  * Calculates GST threshold tracking & liability
  */
-const calculateGSTStatus = async (annualTurnover = 0, registered = false, financialYear = "2025-26") => {
+const calculateGSTStatus = async (annualTurnover = 0, registered = false, financialYear = "2025-26", options = {}) => {
   const rules = await getActiveRules(financialYear);
-  const turnover = Number(annualTurnover || 0);
-  const threshold = rules.gst.servicesThreshold;
+  const baseTurnover = Number(annualTurnover || 0);
+  const newInvoiceAmount = Number(options?.newInvoiceAmount || 0);
+  const turnover = baseTurnover + newInvoiceAmount;
+
+  let threshold = rules.gst.servicesThreshold;
+  if (options?.isSpecialCategoryState) {
+    threshold = rules.gst.specialStatesThreshold;
+  } else if (options?.supplyType === "goods") {
+    threshold = rules.gst.goodsThreshold;
+  }
+
+  const warningThreshold =
+    threshold === rules.gst.servicesThreshold ? rules.gst.warningThreshold : Math.round(threshold * 0.9);
+  const dangerThreshold =
+    threshold === rules.gst.servicesThreshold ? rules.gst.dangerThreshold : Math.round(threshold * 0.975);
+
   const progressPercent = Math.min(100, Number(((turnover / threshold) * 100).toFixed(1)));
+  const remainingToThreshold = Math.max(0, roundAmount(threshold - turnover));
+  const excessOverThreshold = Math.max(0, roundAmount(turnover - threshold));
+  const crossed = turnover >= threshold;
 
   let status = "safe";
-  let alertMessage = `Turnover is ₹${turnover.toLocaleString("en-IN")} (${progressPercent}% of ₹20L threshold).`;
+  let alertMessage = `Turnover is ₹${turnover.toLocaleString("en-IN")} (${progressPercent}% of ₹${(threshold / 100000).toFixed(0)}L threshold).`;
 
-  if (turnover >= threshold) {
+  if (crossed) {
     status = "mandatory_registration";
-    alertMessage = "You have crossed the ₹20 Lakh turnover threshold! GST registration is mandatory for service providers.";
-  } else if (turnover >= rules.gst.dangerThreshold) {
+    alertMessage = `Turnover ₹${turnover.toLocaleString("en-IN")} reaches or exceeds the ₹${threshold.toLocaleString("en-IN")} threshold. GST registration is mandatory.`;
+  } else if (turnover >= dangerThreshold) {
     status = "danger";
-    alertMessage = `CRITICAL: You are at ₹${turnover.toLocaleString("en-IN")}, only ₹${(threshold - turnover).toLocaleString("en-IN")} away from mandatory GST registration!`;
-  } else if (turnover >= rules.gst.warningThreshold) {
+    alertMessage = `CRITICAL: Turnover is ₹${turnover.toLocaleString("en-IN")}, only ₹${remainingToThreshold.toLocaleString("en-IN")} away from mandatory GST registration.`;
+  } else if (turnover >= warningThreshold) {
     status = "warning";
-    alertMessage = `Approaching GST threshold: ₹${(threshold - turnover).toLocaleString("en-IN")} remaining before mandatory registration.`;
+    alertMessage = `Approaching GST threshold: ₹${remainingToThreshold.toLocaleString("en-IN")} remaining before mandatory registration.`;
   }
 
   return {
-    annualTurnover: roundAmount(turnover),
+    annualTurnover: roundAmount(baseTurnover),
+    newInvoiceAmount: roundAmount(newInvoiceAmount),
+    effectiveTurnover: roundAmount(turnover),
     threshold,
-    remainingToThreshold: Math.max(0, roundAmount(threshold - turnover)),
+    remainingToThreshold,
+    excessOverThreshold,
+    crossed,
     progressPercent,
     status,
     alertMessage,
     isRegistered: Boolean(registered),
+    isSpecialCategoryState: Boolean(options?.isSpecialCategoryState),
+    supplyType: options?.supplyType || "services",
     ruleVersion: rules.version,
     sourceNotification: rules.sourceNotification,
     source: rules.sourceNotification,

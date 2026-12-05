@@ -126,7 +126,57 @@ ${senderName}`;
   };
 };
 
+/**
+ * Deterministic invoice payable and UPI intent link computation
+ */
+const calculateUpiInvoicePayment = ({
+  upiId,
+  amount,
+  invoiceNumber = "INV-001",
+  payeeName = "PaisaMind Freelancer",
+  gstRate = 0,
+  tdsRate = 0,
+} = {}) => {
+  const cleanVpa = String(upiId || "").trim();
+  const baseAmount = Number(amount);
+  if (!cleanVpa || !cleanVpa.includes("@")) {
+    throw new Error("Valid UPI ID (VPA containing @) is required.");
+  }
+  if (!Number.isFinite(baseAmount) || baseAmount <= 0) {
+    throw new Error("Valid positive invoice amount is required.");
+  }
+
+  const gstPct = Math.max(0, Number(gstRate || 0));
+  const tdsPct = Math.max(0, Number(tdsRate || 0));
+  const gstAmount = Math.round(baseAmount * (gstPct / 100));
+  const tdsAmount = Math.round(baseAmount * (tdsPct / 100));
+  const grossWithGst = Math.round(baseAmount + gstAmount);
+  const netPayable = Math.round(grossWithGst - tdsAmount);
+
+  const upiPayload = generateUpiPayload({
+    upiId: cleanVpa,
+    payeeName,
+    amount: netPayable,
+    invoiceNumber,
+  });
+
+  return {
+    upiId: cleanVpa,
+    payeeName,
+    invoiceNumber,
+    baseAmount: Math.round(baseAmount),
+    gstRate: gstPct,
+    gstAmount,
+    grossWithGst,
+    tdsRate: tdsPct,
+    tdsAmount,
+    netPayable,
+    upiPayload,
+  };
+};
+
 module.exports = {
   generateUpiPayload,
+  calculateUpiInvoicePayment,
   generateRecoveryDrafts,
 };

@@ -126,6 +126,60 @@ const calculateCashRunway = async (userId) => {
   };
 };
 
+/**
+ * Pure deterministic cash runway computation when explicit figures are provided
+ */
+const computeDirectCashRunway = ({
+  liquidCash,
+  monthlyBurn,
+  monthlyIncome = 0,
+  receivables = 0,
+  taxReserve = 0,
+} = {}) => {
+  const cash = Number(liquidCash);
+  const burn = Number(monthlyBurn);
+  const income = Number(monthlyIncome || 0);
+  const rec = Number(receivables || 0);
+  const reserve = Number(taxReserve || 0);
+
+  if (!Number.isFinite(cash) || cash < 0 || !Number.isFinite(burn) || burn <= 0) {
+    throw new Error("Valid liquidCash and positive monthlyBurn are required.");
+  }
+
+  const netAvailableCash = Math.max(0, Math.round(cash - reserve));
+  const weightedReceivables = Math.round(rec * 0.8);
+  const effectiveFunds = netAvailableCash + weightedReceivables;
+  const netMonthlyBurn = Math.max(1, burn - income);
+  const cashFlowPositive = income >= burn;
+
+  const expectedRunwayMonths = cashFlowPositive
+    ? 999
+    : Number((effectiveFunds / netMonthlyBurn).toFixed(1));
+  const conservativeRunwayMonths = cashFlowPositive
+    ? 999
+    : Number((netAvailableCash / (netMonthlyBurn * 1.1)).toFixed(1));
+
+  let runwayHealth = "HEALTHY";
+  if (!cashFlowPositive && expectedRunwayMonths < 3.0) runwayHealth = "CRITICAL";
+  else if (!cashFlowPositive && expectedRunwayMonths < 6.0) runwayHealth = "MODERATE";
+
+  return {
+    liquidCashBalance: Math.round(cash),
+    netAvailableCash,
+    taxReserveDeduction: Math.round(reserve),
+    weightedReceivables,
+    effectiveFunds: Math.round(effectiveFunds),
+    monthlyBurnRate: Math.round(burn),
+    monthlyIncome: Math.round(income),
+    netMonthlyBurn: cashFlowPositive ? 0 : Math.round(netMonthlyBurn),
+    cashFlowPositive,
+    expectedRunwayMonths,
+    conservativeRunwayMonths,
+    runwayHealth,
+  };
+};
+
 module.exports = {
   calculateCashRunway,
+  computeDirectCashRunway,
 };

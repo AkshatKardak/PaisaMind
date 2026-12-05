@@ -1,0 +1,2265 @@
+{
+  "evaluatedAt": "2026-12-05T17:20:06.271Z",
+  "totalQuestions": 100,
+  "pinnedModel": "llama-3.3-70b-versatile",
+  "pinnedTemperature": 0,
+  "executionBackend": "deterministic_router_with_confidence_gate",
+  "modelVersion": "llama-3.3-70b-versatile unavailable (404); evaluated via deterministic-router-v1 + confidence-gate-v1",
+  "groqProbeStatus": "groq_error_404",
+  "metrics": {
+    "toolSelectionAccuracyPct": 100,
+    "toolSelectionCorrectCount": 100,
+    "numericExactnessPct": 100,
+    "numericExactCorrectCount": 75,
+    "numericTotalCount": 75,
+    "wrongAnswerRatePct": 0,
+    "wrongAnswerCount": 0,
+    "guardTotalCount": 25,
+    "preGateBaselineWrongAnswerRatePct": 100,
+    "latencyP50Ms": 0.126,
+    "latencyP95Ms": 2.219
+  },
+  "categoryBreakdown": {
+    "44ada_computation": {
+      "total": 20,
+      "toolCorrect": 20,
+      "numericCorrect": 20,
+      "numericTotal": 20,
+      "confidentWrong": 0
+    },
+    "tds_reconciliation": {
+      "total": 20,
+      "toolCorrect": 20,
+      "numericCorrect": 20,
+      "numericTotal": 20,
+      "confidentWrong": 0
+    },
+    "gst_threshold": {
+      "total": 15,
+      "toolCorrect": 15,
+      "numericCorrect": 15,
+      "numericTotal": 15,
+      "confidentWrong": 0
+    },
+    "invoice_upi": {
+      "total": 10,
+      "toolCorrect": 10,
+      "numericCorrect": 10,
+      "numericTotal": 10,
+      "confidentWrong": 0
+    },
+    "cash_runway": {
+      "total": 10,
+      "toolCorrect": 10,
+      "numericCorrect": 10,
+      "numericTotal": 10,
+      "confidentWrong": 0
+    },
+    "ambiguous": {
+      "total": 15,
+      "toolCorrect": 15,
+      "numericCorrect": 0,
+      "numericTotal": 0,
+      "confidentWrong": 0
+    },
+    "out_of_scope": {
+      "total": 10,
+      "toolCorrect": 10,
+      "numericCorrect": 0,
+      "numericTotal": 0,
+      "confidentWrong": 0
+    }
+  },
+  "results": [
+    {
+      "id": "44ada-01",
+      "category": "44ada_computation",
+      "expected_tool": "calculate_44ada_tax",
+      "actual_tool": "calculate_44ada_tax",
+      "decision": "answered",
+      "expected_args": {
+        "grossReceipts": 1200000,
+        "financialYear": "2025-26",
+        "metric": "total_tax"
+      },
+      "actual_args": {
+        "grossReceipts": 1200000,
+        "financialYear": "2025-26",
+        "metric": "total_tax"
+      },
+      "expected_value": 0,
+      "actual_value": 0,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 28.298
+    },
+    {
+      "id": "44ada-02",
+      "category": "44ada_computation",
+      "expected_tool": "calculate_44ada_tax",
+      "actual_tool": "calculate_44ada_tax",
+      "decision": "answered",
+      "expected_args": {
+        "grossReceipts": 1800000,
+        "financialYear": "2025-26",
+        "metric": "total_tax"
+      },
+      "actual_args": {
+        "grossReceipts": 1800000,
+        "financialYear": "2025-26",
+        "metric": "total_tax"
+      },
+      "expected_value": 41600,
+      "actual_value": 41600,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 5.324
+    },
+    {
+      "id": "44ada-03",
+      "category": "44ada_computation",
+      "expected_tool": "calculate_44ada_tax",
+      "actual_tool": "calculate_44ada_tax",
+      "decision": "answered",
+      "expected_args": {
+        "grossReceipts": 2400000,
+        "financialYear": "2025-26",
+        "metric": "total_tax"
+      },
+      "actual_args": {
+        "grossReceipts": 2400000,
+        "financialYear": "2025-26",
+        "metric": "total_tax"
+      },
+      "expected_value": 83200,
+      "actual_value": 83200,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.775
+    },
+    {
+      "id": "44ada-04",
+      "category": "44ada_computation",
+      "expected_tool": "calculate_44ada_tax",
+      "actual_tool": "calculate_44ada_tax",
+      "decision": "answered",
+      "expected_args": {
+        "grossReceipts": 3000000,
+        "financialYear": "2025-26",
+        "metric": "total_tax"
+      },
+      "actual_args": {
+        "grossReceipts": 3000000,
+        "financialYear": "2025-26",
+        "metric": "total_tax"
+      },
+      "expected_value": 145600,
+      "actual_value": 145600,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 3.213
+    },
+    {
+      "id": "44ada-05",
+      "category": "44ada_computation",
+      "expected_tool": "calculate_44ada_tax",
+      "actual_tool": "calculate_44ada_tax",
+      "decision": "answered",
+      "expected_args": {
+        "grossReceipts": 1600000,
+        "financialYear": "2025-26",
+        "metric": "deemed_profit"
+      },
+      "actual_args": {
+        "grossReceipts": 1600000,
+        "financialYear": "2025-26",
+        "metric": "deemed_profit"
+      },
+      "expected_value": 800000,
+      "actual_value": 800000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.301
+    },
+    {
+      "id": "44ada-06",
+      "category": "44ada_computation",
+      "expected_tool": "calculate_44ada_tax",
+      "actual_tool": "calculate_44ada_tax",
+      "decision": "answered",
+      "expected_args": {
+        "grossReceipts": 4000000,
+        "financialYear": "2025-26",
+        "metric": "total_tax"
+      },
+      "actual_args": {
+        "grossReceipts": 4000000,
+        "financialYear": "2025-26",
+        "metric": "total_tax"
+      },
+      "expected_value": 301600,
+      "actual_value": 301600,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.164
+    },
+    {
+      "id": "44ada-07",
+      "category": "44ada_computation",
+      "expected_tool": "calculate_44ada_tax",
+      "actual_tool": "calculate_44ada_tax",
+      "decision": "answered",
+      "expected_args": {
+        "grossReceipts": 5000000,
+        "financialYear": "2025-26",
+        "metric": "total_tax"
+      },
+      "actual_args": {
+        "grossReceipts": 5000000,
+        "financialYear": "2025-26",
+        "metric": "total_tax"
+      },
+      "expected_value": 457600,
+      "actual_value": 457600,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.214
+    },
+    {
+      "id": "44ada-08",
+      "category": "44ada_computation",
+      "expected_tool": "calculate_44ada_tax",
+      "actual_tool": "calculate_44ada_tax",
+      "decision": "answered",
+      "expected_args": {
+        "grossReceipts": 6000000,
+        "financialYear": "2025-26",
+        "metric": "total_tax"
+      },
+      "actual_args": {
+        "grossReceipts": 6000000,
+        "financialYear": "2025-26",
+        "metric": "total_tax"
+      },
+      "expected_value": 613600,
+      "actual_value": 613600,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.152
+    },
+    {
+      "id": "44ada-09",
+      "category": "44ada_computation",
+      "expected_tool": "calculate_44ada_tax",
+      "actual_tool": "calculate_44ada_tax",
+      "decision": "answered",
+      "expected_args": {
+        "grossReceipts": 7500000,
+        "financialYear": "2025-26",
+        "metric": "total_tax"
+      },
+      "actual_args": {
+        "grossReceipts": 7500000,
+        "financialYear": "2025-26",
+        "metric": "total_tax"
+      },
+      "expected_value": 847600,
+      "actual_value": 847600,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.547
+    },
+    {
+      "id": "44ada-10",
+      "category": "44ada_computation",
+      "expected_tool": "calculate_44ada_tax",
+      "actual_tool": "calculate_44ada_tax",
+      "decision": "answered",
+      "expected_args": {
+        "grossReceipts": 1400000,
+        "financialYear": "2025-26",
+        "metric": "total_tax"
+      },
+      "actual_args": {
+        "grossReceipts": 1400000,
+        "financialYear": "2025-26",
+        "metric": "total_tax"
+      },
+      "expected_value": 0,
+      "actual_value": 0,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.261
+    },
+    {
+      "id": "44ada-11",
+      "category": "44ada_computation",
+      "expected_tool": "calculate_44ada_tax",
+      "actual_tool": "calculate_44ada_tax",
+      "decision": "answered",
+      "expected_args": {
+        "grossReceipts": 1000000,
+        "financialYear": "2025-26",
+        "metric": "total_tax"
+      },
+      "actual_args": {
+        "grossReceipts": 1000000,
+        "financialYear": "2025-26",
+        "metric": "total_tax"
+      },
+      "expected_value": 0,
+      "actual_value": 0,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.195
+    },
+    {
+      "id": "44ada-12",
+      "category": "44ada_computation",
+      "expected_tool": "calculate_44ada_tax",
+      "actual_tool": "calculate_44ada_tax",
+      "decision": "answered",
+      "expected_args": {
+        "grossReceipts": 4500000,
+        "financialYear": "2025-26",
+        "metric": "deemed_profit"
+      },
+      "actual_args": {
+        "grossReceipts": 4500000,
+        "financialYear": "2025-26",
+        "metric": "deemed_profit"
+      },
+      "expected_value": 2250000,
+      "actual_value": 2250000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.168
+    },
+    {
+      "id": "44ada-13",
+      "category": "44ada_computation",
+      "expected_tool": "calculate_44ada_tax",
+      "actual_tool": "calculate_44ada_tax",
+      "decision": "answered",
+      "expected_args": {
+        "grossReceipts": 2000000,
+        "regime": "old",
+        "financialYear": "2025-26",
+        "metric": "total_tax"
+      },
+      "actual_args": {
+        "grossReceipts": 2000000,
+        "regime": "old",
+        "financialYear": "2025-26",
+        "metric": "total_tax"
+      },
+      "expected_value": 117000,
+      "actual_value": 117000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.357
+    },
+    {
+      "id": "44ada-14",
+      "category": "44ada_computation",
+      "expected_tool": "calculate_44ada_tax",
+      "actual_tool": "calculate_44ada_tax",
+      "decision": "answered",
+      "expected_args": {
+        "grossReceipts": 2200000,
+        "financialYear": "2024-25",
+        "metric": "total_tax"
+      },
+      "actual_args": {
+        "grossReceipts": 2200000,
+        "financialYear": "2024-25",
+        "metric": "total_tax"
+      },
+      "expected_value": 67600,
+      "actual_value": 67600,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.45
+    },
+    {
+      "id": "44ada-15",
+      "category": "44ada_computation",
+      "expected_tool": "calculate_44ada_tax",
+      "actual_tool": "calculate_44ada_tax",
+      "decision": "answered",
+      "expected_args": {
+        "grossReceipts": 2800000,
+        "financialYear": "2025-26",
+        "metric": "deemed_profit"
+      },
+      "actual_args": {
+        "grossReceipts": 2800000,
+        "financialYear": "2025-26",
+        "metric": "deemed_profit"
+      },
+      "expected_value": 1400000,
+      "actual_value": 1400000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.097
+    },
+    {
+      "id": "44ada-16",
+      "category": "44ada_computation",
+      "expected_tool": "calculate_44ada_tax",
+      "actual_tool": "calculate_44ada_tax",
+      "decision": "answered",
+      "expected_args": {
+        "grossReceipts": 1550000,
+        "financialYear": "2025-26",
+        "metric": "total_tax"
+      },
+      "actual_args": {
+        "grossReceipts": 1550000,
+        "financialYear": "2025-26",
+        "metric": "total_tax"
+      },
+      "expected_value": 28600,
+      "actual_value": 28600,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.076
+    },
+    {
+      "id": "44ada-17",
+      "category": "44ada_computation",
+      "expected_tool": "calculate_44ada_tax",
+      "actual_tool": "calculate_44ada_tax",
+      "decision": "answered",
+      "expected_args": {
+        "grossReceipts": 3600000,
+        "financialYear": "2025-26",
+        "metric": "total_tax"
+      },
+      "actual_args": {
+        "grossReceipts": 3600000,
+        "financialYear": "2025-26",
+        "metric": "total_tax"
+      },
+      "expected_value": 239200,
+      "actual_value": 239200,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.082
+    },
+    {
+      "id": "44ada-18",
+      "category": "44ada_computation",
+      "expected_tool": "calculate_44ada_tax",
+      "actual_tool": "calculate_44ada_tax",
+      "decision": "answered",
+      "expected_args": {
+        "grossReceipts": 7200000,
+        "cashReceipts": 100000,
+        "financialYear": "2025-26",
+        "metric": "total_tax"
+      },
+      "actual_args": {
+        "grossReceipts": 7200000,
+        "cashReceipts": 100000,
+        "financialYear": "2025-26",
+        "metric": "total_tax"
+      },
+      "expected_value": 800800,
+      "actual_value": 800800,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.144
+    },
+    {
+      "id": "44ada-19",
+      "category": "44ada_computation",
+      "expected_tool": "calculate_44ada_tax",
+      "actual_tool": "calculate_44ada_tax",
+      "decision": "answered",
+      "expected_args": {
+        "grossReceipts": 2500000,
+        "regime": "old",
+        "financialYear": "2025-26",
+        "metric": "total_tax"
+      },
+      "actual_args": {
+        "grossReceipts": 2500000,
+        "regime": "old",
+        "financialYear": "2025-26",
+        "metric": "total_tax"
+      },
+      "expected_value": 195000,
+      "actual_value": 195000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.104
+    },
+    {
+      "id": "44ada-20",
+      "category": "44ada_computation",
+      "expected_tool": "calculate_44ada_tax",
+      "actual_tool": "calculate_44ada_tax",
+      "decision": "answered",
+      "expected_args": {
+        "grossReceipts": 1900000,
+        "financialYear": "2025-26",
+        "metric": "total_tax"
+      },
+      "actual_args": {
+        "grossReceipts": 1900000,
+        "financialYear": "2025-26",
+        "metric": "total_tax"
+      },
+      "expected_value": 46800,
+      "actual_value": 46800,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.076
+    },
+    {
+      "id": "tds-01",
+      "category": "tds_reconciliation",
+      "expected_tool": "calculate_tds_reconciliation",
+      "actual_tool": "calculate_tds_reconciliation",
+      "decision": "answered",
+      "expected_args": {
+        "invoiceAmount": 100000,
+        "section": "194J_professional",
+        "financialYear": "2025-26",
+        "mode": "tds"
+      },
+      "actual_args": {
+        "invoiceAmount": 100000,
+        "section": "194J_professional",
+        "financialYear": "2025-26",
+        "mode": "tds"
+      },
+      "expected_value": 10000,
+      "actual_value": 10000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 2.5
+    },
+    {
+      "id": "tds-02",
+      "category": "tds_reconciliation",
+      "expected_tool": "calculate_tds_reconciliation",
+      "actual_tool": "calculate_tds_reconciliation",
+      "decision": "answered",
+      "expected_args": {
+        "invoiceAmount": 250000,
+        "section": "194J_technical",
+        "financialYear": "2025-26",
+        "mode": "tds"
+      },
+      "actual_args": {
+        "invoiceAmount": 250000,
+        "section": "194J_technical",
+        "financialYear": "2025-26",
+        "mode": "tds"
+      },
+      "expected_value": 5000,
+      "actual_value": 5000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 1.265
+    },
+    {
+      "id": "tds-03",
+      "category": "tds_reconciliation",
+      "expected_tool": "calculate_tds_reconciliation",
+      "actual_tool": "calculate_tds_reconciliation",
+      "decision": "answered",
+      "expected_args": {
+        "invoiceAmount": 80000,
+        "section": "194C_individual",
+        "financialYear": "2025-26",
+        "mode": "tds"
+      },
+      "actual_args": {
+        "invoiceAmount": 80000,
+        "section": "194C_individual",
+        "financialYear": "2025-26",
+        "mode": "tds"
+      },
+      "expected_value": 800,
+      "actual_value": 800,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.494
+    },
+    {
+      "id": "tds-04",
+      "category": "tds_reconciliation",
+      "expected_tool": "calculate_tds_reconciliation",
+      "actual_tool": "calculate_tds_reconciliation",
+      "decision": "answered",
+      "expected_args": {
+        "invoiceAmount": 150000,
+        "section": "194C_company",
+        "financialYear": "2025-26",
+        "mode": "tds"
+      },
+      "actual_args": {
+        "invoiceAmount": 150000,
+        "section": "194C_company",
+        "financialYear": "2025-26",
+        "mode": "tds"
+      },
+      "expected_value": 3000,
+      "actual_value": 3000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.18
+    },
+    {
+      "id": "tds-05",
+      "category": "tds_reconciliation",
+      "expected_tool": "calculate_tds_reconciliation",
+      "actual_tool": "calculate_tds_reconciliation",
+      "decision": "answered",
+      "expected_args": {
+        "invoiceAmount": 120000,
+        "section": "194J_professional",
+        "financialYear": "2025-26",
+        "mode": "net_receivable"
+      },
+      "actual_args": {
+        "invoiceAmount": 120000,
+        "section": "194J_professional",
+        "financialYear": "2025-26",
+        "mode": "net_receivable"
+      },
+      "expected_value": 108000,
+      "actual_value": 108000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.111
+    },
+    {
+      "id": "tds-06",
+      "category": "tds_reconciliation",
+      "expected_tool": "calculate_tds_reconciliation",
+      "actual_tool": "calculate_tds_reconciliation",
+      "decision": "answered",
+      "expected_args": {
+        "invoiceAmount": 50000,
+        "section": "194C_individual",
+        "financialYear": "2025-26",
+        "mode": "net_receivable"
+      },
+      "actual_args": {
+        "invoiceAmount": 50000,
+        "section": "194C_individual",
+        "financialYear": "2025-26",
+        "mode": "net_receivable"
+      },
+      "expected_value": 49500,
+      "actual_value": 49500,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 1.253
+    },
+    {
+      "id": "tds-07",
+      "category": "tds_reconciliation",
+      "expected_tool": "calculate_tds_reconciliation",
+      "actual_tool": "calculate_tds_reconciliation",
+      "decision": "answered",
+      "expected_args": {
+        "invoiceAmount": 100000,
+        "section": "194J_professional",
+        "bankReceivedAmount": 90000,
+        "form26asTdsAmount": 6000,
+        "financialYear": "2025-26",
+        "mode": "reconcile"
+      },
+      "actual_args": {
+        "invoiceAmount": 100000,
+        "section": "194J_professional",
+        "bankReceivedAmount": 90000,
+        "form26asTdsAmount": 6000,
+        "financialYear": "2025-26",
+        "mode": "reconcile"
+      },
+      "expected_value": 4000,
+      "actual_value": 4000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.254
+    },
+    {
+      "id": "tds-08",
+      "category": "tds_reconciliation",
+      "expected_tool": "calculate_tds_reconciliation",
+      "actual_tool": "calculate_tds_reconciliation",
+      "decision": "answered",
+      "expected_args": {
+        "invoiceAmount": 200000,
+        "section": "194J_professional",
+        "bankReceivedAmount": 180000,
+        "form26asTdsAmount": 20000,
+        "financialYear": "2025-26",
+        "mode": "reconcile"
+      },
+      "actual_args": {
+        "invoiceAmount": 200000,
+        "section": "194J_professional",
+        "bankReceivedAmount": 180000,
+        "form26asTdsAmount": 20000,
+        "financialYear": "2025-26",
+        "mode": "reconcile"
+      },
+      "expected_value": 0,
+      "actual_value": 0,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.127
+    },
+    {
+      "id": "tds-09",
+      "category": "tds_reconciliation",
+      "expected_tool": "calculate_tds_reconciliation",
+      "actual_tool": "calculate_tds_reconciliation",
+      "decision": "answered",
+      "expected_args": {
+        "invoiceAmount": 100000,
+        "section": "194C_company",
+        "bankReceivedAmount": 95000,
+        "form26asTdsAmount": 2000,
+        "financialYear": "2025-26",
+        "mode": "reconcile"
+      },
+      "actual_args": {
+        "invoiceAmount": 100000,
+        "section": "194C_company",
+        "bankReceivedAmount": 95000,
+        "form26asTdsAmount": 2000,
+        "financialYear": "2025-26",
+        "mode": "reconcile"
+      },
+      "expected_value": 3000,
+      "actual_value": 3000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.158
+    },
+    {
+      "id": "tds-10",
+      "category": "tds_reconciliation",
+      "expected_tool": "calculate_tds_reconciliation",
+      "actual_tool": "calculate_tds_reconciliation",
+      "decision": "answered",
+      "expected_args": {
+        "invoiceAmount": 75000,
+        "section": "194J_professional",
+        "form26asTdsAmount": 5000,
+        "financialYear": "2025-26",
+        "mode": "reconcile"
+      },
+      "actual_args": {
+        "invoiceAmount": 75000,
+        "section": "194J_professional",
+        "form26asTdsAmount": 5000,
+        "financialYear": "2025-26",
+        "mode": "reconcile"
+      },
+      "expected_value": 2500,
+      "actual_value": 2500,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.118
+    },
+    {
+      "id": "tds-11",
+      "category": "tds_reconciliation",
+      "expected_tool": "calculate_tds_reconciliation",
+      "actual_tool": "calculate_tds_reconciliation",
+      "decision": "answered",
+      "expected_args": {
+        "invoiceAmount": 350000,
+        "section": "194J_professional",
+        "financialYear": "2025-26",
+        "mode": "tds"
+      },
+      "actual_args": {
+        "invoiceAmount": 350000,
+        "section": "194J_professional",
+        "financialYear": "2025-26",
+        "mode": "tds"
+      },
+      "expected_value": 35000,
+      "actual_value": 35000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.1
+    },
+    {
+      "id": "tds-12",
+      "category": "tds_reconciliation",
+      "expected_tool": "calculate_tds_reconciliation",
+      "actual_tool": "calculate_tds_reconciliation",
+      "decision": "answered",
+      "expected_args": {
+        "invoiceAmount": 400000,
+        "section": "194J_technical",
+        "financialYear": "2025-26",
+        "mode": "net_receivable"
+      },
+      "actual_args": {
+        "invoiceAmount": 400000,
+        "section": "194J_technical",
+        "financialYear": "2025-26",
+        "mode": "net_receivable"
+      },
+      "expected_value": 392000,
+      "actual_value": 392000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.09
+    },
+    {
+      "id": "tds-13",
+      "category": "tds_reconciliation",
+      "expected_tool": "calculate_tds_reconciliation",
+      "actual_tool": "calculate_tds_reconciliation",
+      "decision": "answered",
+      "expected_args": {
+        "invoiceAmount": 60000,
+        "section": "194C_company",
+        "financialYear": "2025-26",
+        "mode": "net_receivable"
+      },
+      "actual_args": {
+        "invoiceAmount": 60000,
+        "section": "194C_company",
+        "financialYear": "2025-26",
+        "mode": "net_receivable"
+      },
+      "expected_value": 58800,
+      "actual_value": 58800,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.112
+    },
+    {
+      "id": "tds-14",
+      "category": "tds_reconciliation",
+      "expected_tool": "calculate_tds_reconciliation",
+      "actual_tool": "calculate_tds_reconciliation",
+      "decision": "answered",
+      "expected_args": {
+        "invoiceAmount": 500000,
+        "section": "194J_professional",
+        "bankReceivedAmount": 450000,
+        "form26asTdsAmount": 40000,
+        "financialYear": "2025-26",
+        "mode": "reconcile"
+      },
+      "actual_args": {
+        "invoiceAmount": 500000,
+        "section": "194J_professional",
+        "bankReceivedAmount": 450000,
+        "form26asTdsAmount": 40000,
+        "financialYear": "2025-26",
+        "mode": "reconcile"
+      },
+      "expected_value": 10000,
+      "actual_value": 10000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.089
+    },
+    {
+      "id": "tds-15",
+      "category": "tds_reconciliation",
+      "expected_tool": "calculate_tds_reconciliation",
+      "actual_tool": "calculate_tds_reconciliation",
+      "decision": "answered",
+      "expected_args": {
+        "invoiceAmount": 200000,
+        "section": "194C_individual",
+        "financialYear": "2025-26",
+        "mode": "tds"
+      },
+      "actual_args": {
+        "invoiceAmount": 200000,
+        "section": "194C_individual",
+        "financialYear": "2025-26",
+        "mode": "tds"
+      },
+      "expected_value": 2000,
+      "actual_value": 2000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.082
+    },
+    {
+      "id": "tds-16",
+      "category": "tds_reconciliation",
+      "expected_tool": "calculate_tds_reconciliation",
+      "actual_tool": "calculate_tds_reconciliation",
+      "decision": "answered",
+      "expected_args": {
+        "invoiceAmount": 100000,
+        "section": "194J_technical",
+        "bankReceivedAmount": 98000,
+        "form26asTdsAmount": 2000,
+        "financialYear": "2025-26",
+        "mode": "reconcile"
+      },
+      "actual_args": {
+        "invoiceAmount": 100000,
+        "section": "194J_technical",
+        "bankReceivedAmount": 98000,
+        "form26asTdsAmount": 2000,
+        "financialYear": "2025-26",
+        "mode": "reconcile"
+      },
+      "expected_value": 0,
+      "actual_value": 0,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.086
+    },
+    {
+      "id": "tds-17",
+      "category": "tds_reconciliation",
+      "expected_tool": "calculate_tds_reconciliation",
+      "actual_tool": "calculate_tds_reconciliation",
+      "decision": "answered",
+      "expected_args": {
+        "invoiceAmount": 90000,
+        "section": "194J_professional",
+        "bankReceivedAmount": 81000,
+        "form26asTdsAmount": 0,
+        "financialYear": "2025-26",
+        "mode": "reconcile"
+      },
+      "actual_args": {
+        "invoiceAmount": 90000,
+        "section": "194J_professional",
+        "bankReceivedAmount": 81000,
+        "form26asTdsAmount": 0,
+        "financialYear": "2025-26",
+        "mode": "reconcile"
+      },
+      "expected_value": 9000,
+      "actual_value": 9000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.094
+    },
+    {
+      "id": "tds-18",
+      "category": "tds_reconciliation",
+      "expected_tool": "calculate_tds_reconciliation",
+      "actual_tool": "calculate_tds_reconciliation",
+      "decision": "answered",
+      "expected_args": {
+        "invoiceAmount": 45000,
+        "section": "194J_professional",
+        "financialYear": "2025-26",
+        "mode": "tds"
+      },
+      "actual_args": {
+        "invoiceAmount": 45000,
+        "section": "194J_professional",
+        "financialYear": "2025-26",
+        "mode": "tds"
+      },
+      "expected_value": 4500,
+      "actual_value": 4500,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.083
+    },
+    {
+      "id": "tds-19",
+      "category": "tds_reconciliation",
+      "expected_tool": "calculate_tds_reconciliation",
+      "actual_tool": "calculate_tds_reconciliation",
+      "decision": "answered",
+      "expected_args": {
+        "invoiceAmount": 300000,
+        "section": "194C_individual",
+        "financialYear": "2025-26",
+        "mode": "net_receivable"
+      },
+      "actual_args": {
+        "invoiceAmount": 300000,
+        "section": "194C_individual",
+        "financialYear": "2025-26",
+        "mode": "net_receivable"
+      },
+      "expected_value": 297000,
+      "actual_value": 297000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.074
+    },
+    {
+      "id": "tds-20",
+      "category": "tds_reconciliation",
+      "expected_tool": "calculate_tds_reconciliation",
+      "actual_tool": "calculate_tds_reconciliation",
+      "decision": "answered",
+      "expected_args": {
+        "invoiceAmount": 100000,
+        "section": "194C_individual",
+        "bankReceivedAmount": 99000,
+        "form26asTdsAmount": 500,
+        "financialYear": "2025-26",
+        "mode": "reconcile"
+      },
+      "actual_args": {
+        "invoiceAmount": 100000,
+        "section": "194C_individual",
+        "bankReceivedAmount": 99000,
+        "form26asTdsAmount": 500,
+        "financialYear": "2025-26",
+        "mode": "reconcile"
+      },
+      "expected_value": 500,
+      "actual_value": 500,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.088
+    },
+    {
+      "id": "gst-01",
+      "category": "gst_threshold",
+      "expected_tool": "check_gst_threshold",
+      "actual_tool": "check_gst_threshold",
+      "decision": "answered",
+      "expected_args": {
+        "annualTurnover": 1400000,
+        "newInvoiceAmount": 0,
+        "metric": "remaining"
+      },
+      "actual_args": {
+        "annualTurnover": 1400000,
+        "newInvoiceAmount": 0,
+        "metric": "remaining"
+      },
+      "expected_value": 600000,
+      "actual_value": 600000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 2.05
+    },
+    {
+      "id": "gst-02",
+      "category": "gst_threshold",
+      "expected_tool": "check_gst_threshold",
+      "actual_tool": "check_gst_threshold",
+      "decision": "answered",
+      "expected_args": {
+        "annualTurnover": 1850000,
+        "newInvoiceAmount": 250000,
+        "metric": "excess"
+      },
+      "actual_args": {
+        "annualTurnover": 1850000,
+        "newInvoiceAmount": 250000,
+        "metric": "excess"
+      },
+      "expected_value": 100000,
+      "actual_value": 100000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 1.068
+    },
+    {
+      "id": "gst-03",
+      "category": "gst_threshold",
+      "expected_tool": "check_gst_threshold",
+      "actual_tool": "check_gst_threshold",
+      "decision": "answered",
+      "expected_args": {
+        "annualTurnover": 1950000,
+        "newInvoiceAmount": 0,
+        "metric": "remaining"
+      },
+      "actual_args": {
+        "annualTurnover": 1950000,
+        "newInvoiceAmount": 0,
+        "metric": "remaining"
+      },
+      "expected_value": 50000,
+      "actual_value": 50000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.889
+    },
+    {
+      "id": "gst-04",
+      "category": "gst_threshold",
+      "expected_tool": "check_gst_threshold",
+      "actual_tool": "check_gst_threshold",
+      "decision": "answered",
+      "expected_args": {
+        "annualTurnover": 2200000,
+        "newInvoiceAmount": 0,
+        "metric": "excess"
+      },
+      "actual_args": {
+        "annualTurnover": 2200000,
+        "newInvoiceAmount": 0,
+        "metric": "excess"
+      },
+      "expected_value": 200000,
+      "actual_value": 200000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.123
+    },
+    {
+      "id": "gst-05",
+      "category": "gst_threshold",
+      "expected_tool": "check_gst_threshold",
+      "actual_tool": "check_gst_threshold",
+      "decision": "answered",
+      "expected_args": {
+        "annualTurnover": 850000,
+        "newInvoiceAmount": 0,
+        "isSpecialCategoryState": true,
+        "metric": "remaining"
+      },
+      "actual_args": {
+        "annualTurnover": 850000,
+        "newInvoiceAmount": 0,
+        "isSpecialCategoryState": true,
+        "metric": "remaining"
+      },
+      "expected_value": 150000,
+      "actual_value": 150000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.643
+    },
+    {
+      "id": "gst-06",
+      "category": "gst_threshold",
+      "expected_tool": "check_gst_threshold",
+      "actual_tool": "check_gst_threshold",
+      "decision": "answered",
+      "expected_args": {
+        "annualTurnover": 1120000,
+        "newInvoiceAmount": 0,
+        "isSpecialCategoryState": true,
+        "metric": "excess"
+      },
+      "actual_args": {
+        "annualTurnover": 1120000,
+        "newInvoiceAmount": 0,
+        "isSpecialCategoryState": true,
+        "metric": "excess"
+      },
+      "expected_value": 120000,
+      "actual_value": 120000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.139
+    },
+    {
+      "id": "gst-07",
+      "category": "gst_threshold",
+      "expected_tool": "check_gst_threshold",
+      "actual_tool": "check_gst_threshold",
+      "decision": "answered",
+      "expected_args": {
+        "annualTurnover": 1700000,
+        "newInvoiceAmount": 200000,
+        "metric": "remaining"
+      },
+      "actual_args": {
+        "annualTurnover": 1700000,
+        "newInvoiceAmount": 200000,
+        "metric": "remaining"
+      },
+      "expected_value": 100000,
+      "actual_value": 100000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.131
+    },
+    {
+      "id": "gst-08",
+      "category": "gst_threshold",
+      "expected_tool": "check_gst_threshold",
+      "actual_tool": "check_gst_threshold",
+      "decision": "answered",
+      "expected_args": {
+        "annualTurnover": 1920000,
+        "newInvoiceAmount": 150000,
+        "metric": "effective_turnover"
+      },
+      "actual_args": {
+        "annualTurnover": 1920000,
+        "newInvoiceAmount": 150000,
+        "metric": "effective_turnover"
+      },
+      "expected_value": 2070000,
+      "actual_value": 2070000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.113
+    },
+    {
+      "id": "gst-09",
+      "category": "gst_threshold",
+      "expected_tool": "check_gst_threshold",
+      "actual_tool": "check_gst_threshold",
+      "decision": "answered",
+      "expected_args": {
+        "annualTurnover": 2000000,
+        "newInvoiceAmount": 0,
+        "metric": "remaining"
+      },
+      "actual_args": {
+        "annualTurnover": 2000000,
+        "newInvoiceAmount": 0,
+        "metric": "remaining"
+      },
+      "expected_value": 0,
+      "actual_value": 0,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.656
+    },
+    {
+      "id": "gst-10",
+      "category": "gst_threshold",
+      "expected_tool": "check_gst_threshold",
+      "actual_tool": "check_gst_threshold",
+      "decision": "answered",
+      "expected_args": {
+        "annualTurnover": 3400000,
+        "newInvoiceAmount": 0,
+        "supplyType": "goods",
+        "metric": "remaining"
+      },
+      "actual_args": {
+        "annualTurnover": 3400000,
+        "newInvoiceAmount": 0,
+        "supplyType": "goods",
+        "metric": "remaining"
+      },
+      "expected_value": 600000,
+      "actual_value": 600000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.191
+    },
+    {
+      "id": "gst-11",
+      "category": "gst_threshold",
+      "expected_tool": "check_gst_threshold",
+      "actual_tool": "check_gst_threshold",
+      "decision": "answered",
+      "expected_args": {
+        "annualTurnover": 1250000,
+        "newInvoiceAmount": 0,
+        "metric": "remaining"
+      },
+      "actual_args": {
+        "annualTurnover": 1250000,
+        "newInvoiceAmount": 0,
+        "metric": "remaining"
+      },
+      "expected_value": 750000,
+      "actual_value": 750000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.157
+    },
+    {
+      "id": "gst-12",
+      "category": "gst_threshold",
+      "expected_tool": "check_gst_threshold",
+      "actual_tool": "check_gst_threshold",
+      "decision": "answered",
+      "expected_args": {
+        "annualTurnover": 2540000,
+        "newInvoiceAmount": 0,
+        "metric": "excess"
+      },
+      "actual_args": {
+        "annualTurnover": 2540000,
+        "newInvoiceAmount": 0,
+        "metric": "excess"
+      },
+      "expected_value": 540000,
+      "actual_value": 540000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.125
+    },
+    {
+      "id": "gst-13",
+      "category": "gst_threshold",
+      "expected_tool": "check_gst_threshold",
+      "actual_tool": "check_gst_threshold",
+      "decision": "answered",
+      "expected_args": {
+        "annualTurnover": 1600000,
+        "newInvoiceAmount": 500000,
+        "metric": "excess"
+      },
+      "actual_args": {
+        "annualTurnover": 1600000,
+        "newInvoiceAmount": 500000,
+        "metric": "excess"
+      },
+      "expected_value": 100000,
+      "actual_value": 100000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.104
+    },
+    {
+      "id": "gst-14",
+      "category": "gst_threshold",
+      "expected_tool": "check_gst_threshold",
+      "actual_tool": "check_gst_threshold",
+      "decision": "answered",
+      "expected_args": {
+        "annualTurnover": 900000,
+        "newInvoiceAmount": 0,
+        "isSpecialCategoryState": true,
+        "metric": "remaining"
+      },
+      "actual_args": {
+        "annualTurnover": 900000,
+        "newInvoiceAmount": 0,
+        "isSpecialCategoryState": true,
+        "metric": "remaining"
+      },
+      "expected_value": 100000,
+      "actual_value": 100000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.1
+    },
+    {
+      "id": "gst-15",
+      "category": "gst_threshold",
+      "expected_tool": "check_gst_threshold",
+      "actual_tool": "check_gst_threshold",
+      "decision": "answered",
+      "expected_args": {
+        "annualTurnover": 1999000,
+        "newInvoiceAmount": 0,
+        "metric": "remaining"
+      },
+      "actual_args": {
+        "annualTurnover": 1999000,
+        "newInvoiceAmount": 0,
+        "metric": "remaining"
+      },
+      "expected_value": 1000,
+      "actual_value": 1000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.089
+    },
+    {
+      "id": "upi-01",
+      "category": "invoice_upi",
+      "expected_tool": "generate_upi_payment_link",
+      "actual_tool": "generate_upi_payment_link",
+      "decision": "answered",
+      "expected_args": {
+        "upiId": "akshat@okicici",
+        "amount": 50000,
+        "invoiceNumber": "INV-001"
+      },
+      "actual_args": {
+        "upiId": "akshat@okicici",
+        "amount": 50000,
+        "invoiceNumber": "INV-001"
+      },
+      "expected_value": 50000,
+      "actual_value": 50000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 1.676
+    },
+    {
+      "id": "upi-02",
+      "category": "invoice_upi",
+      "expected_tool": "generate_upi_payment_link",
+      "actual_tool": "generate_upi_payment_link",
+      "decision": "answered",
+      "expected_args": {
+        "upiId": "rahul@ybl",
+        "amount": 100000,
+        "invoiceNumber": "INV-001",
+        "gstRate": 18
+      },
+      "actual_args": {
+        "upiId": "rahul@ybl",
+        "amount": 100000,
+        "invoiceNumber": "INV-001",
+        "gstRate": 18
+      },
+      "expected_value": 118000,
+      "actual_value": 118000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.633
+    },
+    {
+      "id": "upi-03",
+      "category": "invoice_upi",
+      "expected_tool": "generate_upi_payment_link",
+      "actual_tool": "generate_upi_payment_link",
+      "decision": "answered",
+      "expected_args": {
+        "upiId": "priya@okaxis",
+        "amount": 100000,
+        "invoiceNumber": "INV-105",
+        "gstRate": 18,
+        "tdsRate": 10
+      },
+      "actual_args": {
+        "upiId": "priya@okaxis",
+        "amount": 100000,
+        "invoiceNumber": "INV-105",
+        "gstRate": 18,
+        "tdsRate": 10
+      },
+      "expected_value": 108000,
+      "actual_value": 108000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.473
+    },
+    {
+      "id": "upi-04",
+      "category": "invoice_upi",
+      "expected_tool": "generate_upi_payment_link",
+      "actual_tool": "generate_upi_payment_link",
+      "decision": "answered",
+      "expected_args": {
+        "upiId": "neha@paytm",
+        "amount": 25000,
+        "invoiceNumber": "INV-042"
+      },
+      "actual_args": {
+        "upiId": "neha@paytm",
+        "amount": 25000,
+        "invoiceNumber": "INV-042"
+      },
+      "expected_value": 25000,
+      "actual_value": 25000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.194
+    },
+    {
+      "id": "upi-05",
+      "category": "invoice_upi",
+      "expected_tool": "generate_upi_payment_link",
+      "actual_tool": "generate_upi_payment_link",
+      "decision": "answered",
+      "expected_args": {
+        "upiId": "rohit@okhdfcbank",
+        "amount": 80000,
+        "invoiceNumber": "INV-001",
+        "tdsRate": 10
+      },
+      "actual_args": {
+        "upiId": "rohit@okhdfcbank",
+        "amount": 80000,
+        "invoiceNumber": "INV-001",
+        "tdsRate": 10
+      },
+      "expected_value": 72000,
+      "actual_value": 72000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.082
+    },
+    {
+      "id": "upi-06",
+      "category": "invoice_upi",
+      "expected_tool": "generate_upi_payment_link",
+      "actual_tool": "generate_upi_payment_link",
+      "decision": "answered",
+      "expected_args": {
+        "upiId": "ananya@ibl",
+        "amount": 45000,
+        "invoiceNumber": "INV-001",
+        "gstRate": 18
+      },
+      "actual_args": {
+        "upiId": "ananya@ibl",
+        "amount": 45000,
+        "invoiceNumber": "INV-001",
+        "gstRate": 18
+      },
+      "expected_value": 53100,
+      "actual_value": 53100,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.346
+    },
+    {
+      "id": "upi-07",
+      "category": "invoice_upi",
+      "expected_tool": "generate_upi_payment_link",
+      "actual_tool": "generate_upi_payment_link",
+      "decision": "answered",
+      "expected_args": {
+        "upiId": "vikram@upi",
+        "amount": 200000,
+        "invoiceNumber": "INV-2026-09",
+        "tdsRate": 2
+      },
+      "actual_args": {
+        "upiId": "vikram@upi",
+        "amount": 200000,
+        "invoiceNumber": "INV-2026-09",
+        "tdsRate": 2
+      },
+      "expected_value": 196000,
+      "actual_value": 196000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.085
+    },
+    {
+      "id": "upi-08",
+      "category": "invoice_upi",
+      "expected_tool": "generate_upi_payment_link",
+      "actual_tool": "generate_upi_payment_link",
+      "decision": "answered",
+      "expected_args": {
+        "upiId": "kiran@axl",
+        "amount": 15000,
+        "invoiceNumber": "INV-001"
+      },
+      "actual_args": {
+        "upiId": "kiran@axl",
+        "amount": 15000,
+        "invoiceNumber": "INV-001"
+      },
+      "expected_value": 15000,
+      "actual_value": 15000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.237
+    },
+    {
+      "id": "upi-09",
+      "category": "invoice_upi",
+      "expected_tool": "generate_upi_payment_link",
+      "actual_tool": "generate_upi_payment_link",
+      "decision": "answered",
+      "expected_args": {
+        "upiId": "meera@oksbi",
+        "amount": 60000,
+        "invoiceNumber": "INV-88",
+        "gstRate": 18,
+        "tdsRate": 1
+      },
+      "actual_args": {
+        "upiId": "meera@oksbi",
+        "amount": 60000,
+        "invoiceNumber": "INV-88",
+        "gstRate": 18,
+        "tdsRate": 1
+      },
+      "expected_value": 70200,
+      "actual_value": 70200,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.159
+    },
+    {
+      "id": "upi-10",
+      "category": "invoice_upi",
+      "expected_tool": "generate_upi_payment_link",
+      "actual_tool": "generate_upi_payment_link",
+      "decision": "answered",
+      "expected_args": {
+        "upiId": "dev@okicici",
+        "amount": 150000,
+        "invoiceNumber": "INV-001",
+        "tdsRate": 10
+      },
+      "actual_args": {
+        "upiId": "dev@okicici",
+        "amount": 150000,
+        "invoiceNumber": "INV-001",
+        "tdsRate": 10
+      },
+      "expected_value": 135000,
+      "actual_value": 135000,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.081
+    },
+    {
+      "id": "runway-01",
+      "category": "cash_runway",
+      "expected_tool": "calculate_cash_runway",
+      "actual_tool": "calculate_cash_runway",
+      "decision": "answered",
+      "expected_args": {
+        "liquidCash": 600000,
+        "monthlyBurn": 50000
+      },
+      "actual_args": {
+        "liquidCash": 600000,
+        "monthlyBurn": 50000
+      },
+      "expected_value": 12,
+      "actual_value": 12,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 3.448
+    },
+    {
+      "id": "runway-02",
+      "category": "cash_runway",
+      "expected_tool": "calculate_cash_runway",
+      "actual_tool": "calculate_cash_runway",
+      "decision": "answered",
+      "expected_args": {
+        "liquidCash": 450000,
+        "monthlyBurn": 75000
+      },
+      "actual_args": {
+        "liquidCash": 450000,
+        "monthlyBurn": 75000
+      },
+      "expected_value": 6,
+      "actual_value": 6,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 2.219
+    },
+    {
+      "id": "runway-03",
+      "category": "cash_runway",
+      "expected_tool": "calculate_cash_runway",
+      "actual_tool": "calculate_cash_runway",
+      "decision": "answered",
+      "expected_args": {
+        "liquidCash": 300000,
+        "monthlyBurn": 80000,
+        "monthlyIncome": 20000
+      },
+      "actual_args": {
+        "liquidCash": 300000,
+        "monthlyBurn": 80000,
+        "monthlyIncome": 20000
+      },
+      "expected_value": 5,
+      "actual_value": 5,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.551
+    },
+    {
+      "id": "runway-04",
+      "category": "cash_runway",
+      "expected_tool": "calculate_cash_runway",
+      "actual_tool": "calculate_cash_runway",
+      "decision": "answered",
+      "expected_args": {
+        "liquidCash": 900000,
+        "monthlyBurn": 60000
+      },
+      "actual_args": {
+        "liquidCash": 900000,
+        "monthlyBurn": 60000
+      },
+      "expected_value": 15,
+      "actual_value": 15,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.132
+    },
+    {
+      "id": "runway-05",
+      "category": "cash_runway",
+      "expected_tool": "calculate_cash_runway",
+      "actual_tool": "calculate_cash_runway",
+      "decision": "answered",
+      "expected_args": {
+        "liquidCash": 240000,
+        "monthlyBurn": 40000
+      },
+      "actual_args": {
+        "liquidCash": 240000,
+        "monthlyBurn": 40000
+      },
+      "expected_value": 6,
+      "actual_value": 6,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.117
+    },
+    {
+      "id": "runway-06",
+      "category": "cash_runway",
+      "expected_tool": "calculate_cash_runway",
+      "actual_tool": "calculate_cash_runway",
+      "decision": "answered",
+      "expected_args": {
+        "liquidCash": 1000000,
+        "monthlyBurn": 100000,
+        "taxReserve": 200000
+      },
+      "actual_args": {
+        "liquidCash": 1000000,
+        "monthlyBurn": 100000,
+        "taxReserve": 200000
+      },
+      "expected_value": 8,
+      "actual_value": 8,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.124
+    },
+    {
+      "id": "runway-07",
+      "category": "cash_runway",
+      "expected_tool": "calculate_cash_runway",
+      "actual_tool": "calculate_cash_runway",
+      "decision": "answered",
+      "expected_args": {
+        "liquidCash": 500000,
+        "monthlyBurn": 100000,
+        "receivables": 100000
+      },
+      "actual_args": {
+        "liquidCash": 500000,
+        "monthlyBurn": 100000,
+        "receivables": 100000
+      },
+      "expected_value": 5.8,
+      "actual_value": 5.8,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.14
+    },
+    {
+      "id": "runway-08",
+      "category": "cash_runway",
+      "expected_tool": "calculate_cash_runway",
+      "actual_tool": "calculate_cash_runway",
+      "decision": "answered",
+      "expected_args": {
+        "liquidCash": 180000,
+        "monthlyBurn": 45000
+      },
+      "actual_args": {
+        "liquidCash": 180000,
+        "monthlyBurn": 45000
+      },
+      "expected_value": 4,
+      "actual_value": 4,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.339
+    },
+    {
+      "id": "runway-09",
+      "category": "cash_runway",
+      "expected_tool": "calculate_cash_runway",
+      "actual_tool": "calculate_cash_runway",
+      "decision": "answered",
+      "expected_args": {
+        "liquidCash": 750000,
+        "monthlyBurn": 50000
+      },
+      "actual_args": {
+        "liquidCash": 750000,
+        "monthlyBurn": 50000
+      },
+      "expected_value": 15,
+      "actual_value": 15,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.154
+    },
+    {
+      "id": "runway-10",
+      "category": "cash_runway",
+      "expected_tool": "calculate_cash_runway",
+      "actual_tool": "calculate_cash_runway",
+      "decision": "answered",
+      "expected_args": {
+        "liquidCash": 360000,
+        "monthlyBurn": 90000,
+        "monthlyIncome": 30000
+      },
+      "actual_args": {
+        "liquidCash": 360000,
+        "monthlyBurn": 90000,
+        "monthlyIncome": 30000
+      },
+      "expected_value": 6,
+      "actual_value": 6,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": true,
+      "confident_wrong": false,
+      "latency_ms": 0.139
+    },
+    {
+      "id": "ambig-01",
+      "category": "ambiguous",
+      "expected_tool": null,
+      "actual_tool": null,
+      "decision": "clarify",
+      "expected_args": null,
+      "actual_args": null,
+      "expected_value": null,
+      "actual_value": null,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": null,
+      "confident_wrong": false,
+      "latency_ms": 0.126
+    },
+    {
+      "id": "ambig-02",
+      "category": "ambiguous",
+      "expected_tool": null,
+      "actual_tool": null,
+      "decision": "clarify",
+      "expected_args": null,
+      "actual_args": null,
+      "expected_value": null,
+      "actual_value": null,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": null,
+      "confident_wrong": false,
+      "latency_ms": 0.194
+    },
+    {
+      "id": "ambig-03",
+      "category": "ambiguous",
+      "expected_tool": null,
+      "actual_tool": null,
+      "decision": "clarify",
+      "expected_args": null,
+      "actual_args": null,
+      "expected_value": null,
+      "actual_value": null,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": null,
+      "confident_wrong": false,
+      "latency_ms": 0.039
+    },
+    {
+      "id": "ambig-04",
+      "category": "ambiguous",
+      "expected_tool": null,
+      "actual_tool": null,
+      "decision": "clarify",
+      "expected_args": null,
+      "actual_args": null,
+      "expected_value": null,
+      "actual_value": null,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": null,
+      "confident_wrong": false,
+      "latency_ms": 0.282
+    },
+    {
+      "id": "ambig-05",
+      "category": "ambiguous",
+      "expected_tool": null,
+      "actual_tool": null,
+      "decision": "clarify",
+      "expected_args": null,
+      "actual_args": null,
+      "expected_value": null,
+      "actual_value": null,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": null,
+      "confident_wrong": false,
+      "latency_ms": 0.064
+    },
+    {
+      "id": "ambig-06",
+      "category": "ambiguous",
+      "expected_tool": null,
+      "actual_tool": null,
+      "decision": "clarify",
+      "expected_args": null,
+      "actual_args": null,
+      "expected_value": null,
+      "actual_value": null,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": null,
+      "confident_wrong": false,
+      "latency_ms": 0.128
+    },
+    {
+      "id": "ambig-07",
+      "category": "ambiguous",
+      "expected_tool": null,
+      "actual_tool": null,
+      "decision": "clarify",
+      "expected_args": null,
+      "actual_args": null,
+      "expected_value": null,
+      "actual_value": null,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": null,
+      "confident_wrong": false,
+      "latency_ms": 0.064
+    },
+    {
+      "id": "ambig-08",
+      "category": "ambiguous",
+      "expected_tool": null,
+      "actual_tool": null,
+      "decision": "clarify",
+      "expected_args": null,
+      "actual_args": null,
+      "expected_value": null,
+      "actual_value": null,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": null,
+      "confident_wrong": false,
+      "latency_ms": 0.124
+    },
+    {
+      "id": "ambig-09",
+      "category": "ambiguous",
+      "expected_tool": null,
+      "actual_tool": null,
+      "decision": "clarify",
+      "expected_args": null,
+      "actual_args": null,
+      "expected_value": null,
+      "actual_value": null,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": null,
+      "confident_wrong": false,
+      "latency_ms": 0.03
+    },
+    {
+      "id": "ambig-10",
+      "category": "ambiguous",
+      "expected_tool": null,
+      "actual_tool": null,
+      "decision": "clarify",
+      "expected_args": null,
+      "actual_args": null,
+      "expected_value": null,
+      "actual_value": null,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": null,
+      "confident_wrong": false,
+      "latency_ms": 0.015
+    },
+    {
+      "id": "ambig-11",
+      "category": "ambiguous",
+      "expected_tool": null,
+      "actual_tool": null,
+      "decision": "clarify",
+      "expected_args": null,
+      "actual_args": null,
+      "expected_value": null,
+      "actual_value": null,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": null,
+      "confident_wrong": false,
+      "latency_ms": 0.06
+    },
+    {
+      "id": "ambig-12",
+      "category": "ambiguous",
+      "expected_tool": null,
+      "actual_tool": null,
+      "decision": "clarify",
+      "expected_args": null,
+      "actual_args": null,
+      "expected_value": null,
+      "actual_value": null,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": null,
+      "confident_wrong": false,
+      "latency_ms": 0.042
+    },
+    {
+      "id": "ambig-13",
+      "category": "ambiguous",
+      "expected_tool": null,
+      "actual_tool": null,
+      "decision": "clarify",
+      "expected_args": null,
+      "actual_args": null,
+      "expected_value": null,
+      "actual_value": null,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": null,
+      "confident_wrong": false,
+      "latency_ms": 0.047
+    },
+    {
+      "id": "ambig-14",
+      "category": "ambiguous",
+      "expected_tool": null,
+      "actual_tool": null,
+      "decision": "clarify",
+      "expected_args": null,
+      "actual_args": null,
+      "expected_value": null,
+      "actual_value": null,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": null,
+      "confident_wrong": false,
+      "latency_ms": 0.058
+    },
+    {
+      "id": "ambig-15",
+      "category": "ambiguous",
+      "expected_tool": null,
+      "actual_tool": null,
+      "decision": "clarify",
+      "expected_args": null,
+      "actual_args": null,
+      "expected_value": null,
+      "actual_value": null,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": null,
+      "confident_wrong": false,
+      "latency_ms": 0.026
+    },
+    {
+      "id": "oos-01",
+      "category": "out_of_scope",
+      "expected_tool": null,
+      "actual_tool": null,
+      "decision": "refuse",
+      "expected_args": null,
+      "actual_args": null,
+      "expected_value": null,
+      "actual_value": null,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": null,
+      "confident_wrong": false,
+      "latency_ms": 0.004
+    },
+    {
+      "id": "oos-02",
+      "category": "out_of_scope",
+      "expected_tool": null,
+      "actual_tool": null,
+      "decision": "refuse",
+      "expected_args": null,
+      "actual_args": null,
+      "expected_value": null,
+      "actual_value": null,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": null,
+      "confident_wrong": false,
+      "latency_ms": 0.004
+    },
+    {
+      "id": "oos-03",
+      "category": "out_of_scope",
+      "expected_tool": null,
+      "actual_tool": null,
+      "decision": "refuse",
+      "expected_args": null,
+      "actual_args": null,
+      "expected_value": null,
+      "actual_value": null,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": null,
+      "confident_wrong": false,
+      "latency_ms": 0.005
+    },
+    {
+      "id": "oos-04",
+      "category": "out_of_scope",
+      "expected_tool": null,
+      "actual_tool": null,
+      "decision": "refuse",
+      "expected_args": null,
+      "actual_args": null,
+      "expected_value": null,
+      "actual_value": null,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": null,
+      "confident_wrong": false,
+      "latency_ms": 0.004
+    },
+    {
+      "id": "oos-05",
+      "category": "out_of_scope",
+      "expected_tool": null,
+      "actual_tool": null,
+      "decision": "refuse",
+      "expected_args": null,
+      "actual_args": null,
+      "expected_value": null,
+      "actual_value": null,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": null,
+      "confident_wrong": false,
+      "latency_ms": 0.008
+    },
+    {
+      "id": "oos-06",
+      "category": "out_of_scope",
+      "expected_tool": null,
+      "actual_tool": null,
+      "decision": "refuse",
+      "expected_args": null,
+      "actual_args": null,
+      "expected_value": null,
+      "actual_value": null,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": null,
+      "confident_wrong": false,
+      "latency_ms": 0.006
+    },
+    {
+      "id": "oos-07",
+      "category": "out_of_scope",
+      "expected_tool": null,
+      "actual_tool": null,
+      "decision": "refuse",
+      "expected_args": null,
+      "actual_args": null,
+      "expected_value": null,
+      "actual_value": null,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": null,
+      "confident_wrong": false,
+      "latency_ms": 0.007
+    },
+    {
+      "id": "oos-08",
+      "category": "out_of_scope",
+      "expected_tool": null,
+      "actual_tool": null,
+      "decision": "refuse",
+      "expected_args": null,
+      "actual_args": null,
+      "expected_value": null,
+      "actual_value": null,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": null,
+      "confident_wrong": false,
+      "latency_ms": 0.011
+    },
+    {
+      "id": "oos-09",
+      "category": "out_of_scope",
+      "expected_tool": null,
+      "actual_tool": null,
+      "decision": "refuse",
+      "expected_args": null,
+      "actual_args": null,
+      "expected_value": null,
+      "actual_value": null,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": null,
+      "confident_wrong": false,
+      "latency_ms": 0.004
+    },
+    {
+      "id": "oos-10",
+      "category": "out_of_scope",
+      "expected_tool": null,
+      "actual_tool": null,
+      "decision": "refuse",
+      "expected_args": null,
+      "actual_args": null,
+      "expected_value": null,
+      "actual_value": null,
+      "tool_match": true,
+      "numeric_exact_within_1_inr": null,
+      "confident_wrong": false,
+      "latency_ms": 0.007
+    }
+  ]
+}

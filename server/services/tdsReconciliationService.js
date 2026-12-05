@@ -372,8 +372,105 @@ const run3WayTDSReconciliation = async (userId, options = {}) => {
   };
 };
 
+/**
+ * Deterministic calculation and reconciliation for a single Section 194J/194C invoice entry
+ */
+const reconcileSingleTdsEntry = async ({
+  invoiceAmount,
+  section = "194J_professional",
+  bankReceivedAmount = null,
+  form26asTdsAmount = null,
+  financialYear = "2025-26",
+  mode = "tds",
+} = {}) => {
+  const rules = await getActiveRules(financialYear);
+  const invAmt = Number(invoiceAmount);
+  if (!Number.isFinite(invAmt) || invAmt <= 0) {
+    throw new Error("Valid positive invoiceAmount is required for TDS calculation.");
+  }
+
+  const normalizedSec = String(section || "194J_professional").toLowerCase().trim();
+  let rate = rules.tds?.section194J_professional ?? 0.10;
+  let canonicalSection = "194J_professional";
+
+  if (normalizedSec === "194j_technical" || normalizedSec === "194j_tech" || normalizedSec === "194j_2") {
+    rate = rules.tds?.section194J_technical ?? 0.02;
+    canonicalSection = "194J_technical";
+  } else if (normalizedSec === "194c_individual" || normalizedSec === "194c_1" || normalizedSec === "194c") {
+    rate = rules.tds?.section194C_individual ?? 0.01;
+    canonicalSection = "194C_individual";
+  } else if (normalizedSec === "194c_company" || normalizedSec === "194c_2") {
+    rate = rules.tds?.section194C_company ?? 0.02;
+    canonicalSection = "194C_company";
+  }
+
+  const expectedTdsAmount = Math.round(invAmt * rate);
+  const expectedNetReceivable = Math.round(invAmt - expectedTdsAmount);
+  const tol = rules.reconciliation?.amountTolerance ?? 5;
+
+  const hasBank = bankReceivedAmount !== null && bankReceivedAmount !== undefined && bankReceivedAmount !== "";
+  const has26as = form26asTdsAmount !== null && form26asTdsAmount !== undefined && form26asTdsAmount !== "";
+  const bankAmt = hasBank ? Number(bankReceivedAmount) : null;
+  const tds26asAmt = has26as ? Number(form26asTdsAmount) : null;
+
+  let matchStatus = "CALCULATED";
+  let discrepancyAmount = 0;
+
+  if (hasBank && has26as) {
+    const tdsDiff = Math.abs(tds26asAmt - expectedTdsAmount);
+    const bankDiff = Math.abs(bankAmt - expectedNetReceivable);
+    if (tdsDiff <= tol && bankDiff <= tol) {
+      matchStatus = "MATCHED";
+    } else if (tdsDiff > tol && bankDiff <= tol) {
+      matchStatus = "TDS_MISMATCH";
+      discrepancyAmount = Math.round(tdsDiff);
+    } else if (tdsDiff <= tol && bankDiff > tol) {
+      matchStatus = "BANK_MISMATCH";
+      discrepancyAmount = Math.round(bankDiff);
+    } else {
+      matchStatus = "REVIEW_REQUIRED";
+      discrepancyAmount = Math.round(Math.max(tdsDiff, bankDiff));
+    }
+  } else if (hasBank) {
+    const bankDiff = Math.abs(bankAmt - expectedNetReceivable);
+    const impliedTds = Math.round(invAmt - bankAmt);
+    if (bankDiff <= tol) {
+      matchStatus = "NET_MATCHED";
+      discrepancyAmount = 0;
+    } else {
+      matchStatus = "BANK_MISMATCH";
+      discrepancyAmount = Math.round(Math.abs(impliedTds - expectedTdsAmount));
+    }
+  } else if (has26as) {
+    const tdsDiff = Math.abs(tds26asAmt - expectedTdsAmount);
+    if (tdsDiff <= tol) {
+      matchStatus = "TDS_MATCHED";
+      discrepancyAmount = 0;
+    } else {
+      matchStatus = "TDS_MISMATCH";
+      discrepancyAmount = Math.round(tdsDiff);
+    }
+  }
+
+  return {
+    financialYear: rules.financialYear,
+    ruleVersion: rules.version,
+    section: canonicalSection,
+    tdsRatePct: Number((rate * 100).toFixed(2)),
+    invoiceAmount: Math.round(invAmt),
+    expectedTdsAmount,
+    expectedNetReceivable,
+    bankReceivedAmount: bankAmt !== null ? Math.round(bankAmt) : null,
+    form26asTdsAmount: tds26asAmt !== null ? Math.round(tds26asAmt) : null,
+    discrepancyAmount,
+    matchStatus,
+    mode,
+  };
+};
+
 module.exports = {
   run3WayTDSReconciliation,
+  reconcileSingleTdsEntry,
   calculateEntitySimilarity,
   normalizeEntityName,
 };

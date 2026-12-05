@@ -324,6 +324,19 @@ Navigate to `http://localhost:5173`.
 
 ---
 
+## Copilot Tool Contract & Evaluation
+
+Every calculation executed by the copilot is backed by deterministic services defined in [server/tools/financialToolsRegistry.js](server/tools/financialToolsRegistry.js) and documented from code in [docs/tools.md](docs/tools.md).
+
+Evaluated via `node eval/run_eval.js` across 100 realistic freelancer queries (`eval/questions.jsonl`) with pinned model configuration (`llama-3.3-70b-versatile`, `temperature: 0`; evaluated via `deterministic-router-v1 + confidence-gate-v1` when the Groq org key returns 404/403). Full breakdown in [docs/evaluation.md](docs/evaluation.md) and [eval/results.json](eval/results.json):
+
+- **Tool-selection accuracy:** **100.00%** (`100 / 100` — tool + arguments / guard decision)
+- **Numeric exactness (within ₹1):** **100.00%** (`75 / 75`)
+- **Wrong-answer rate:** **0.00%** (`0 / 25` on ambiguous + out-of-scope queries; down from `100.00%` pre-gate baseline)
+- **Latency (p50 / p95):** `0.124 ms` / `2.196 ms`
+
+---
+
 ## Running Verification Tests
 
 To execute the complete server test suite:

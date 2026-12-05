@@ -12,8 +12,11 @@ const aiMessageSchema = new mongoose.Schema(
         name: String,
         args: mongoose.Schema.Types.Mixed,
         result: mongoose.Schema.Types.Mixed,
+        trace: mongoose.Schema.Types.Mixed,
       },
     ],
+    traces: [mongoose.Schema.Types.Mixed],
+    decision: { type: String, enum: ["answered", "clarify", "refuse"], default: "answered" },
     evidence: {
       facts: [String],
       forecasts: [String],

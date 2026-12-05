@@ -17,6 +17,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { copilotService } from "../services/copilotService";
+import CalculationTrace from "../components/copilot/CalculationTrace";
 
 const PROMPT_CATEGORIES = [
   {
@@ -89,6 +90,7 @@ export default function Copilot() {
           role: "assistant",
           content: res.data.answer || res.data.message,
           toolCalls: res.data.toolCalls || [],
+          traces: res.data.traces || [],
         };
         setMessages((prev) => [...prev, assistantMsg]);
       }
@@ -136,7 +138,7 @@ export default function Copilot() {
             <h1 className="text-xl font-bold font-display text-[var(--text-primary)] flex items-center gap-2">
               Financial Copilot
               <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 border border-emerald-500/20">
-                20 Deterministic Engines
+                26 Deterministic Engines
               </span>
             </h1>
             <p className="text-xs text-[var(--text-secondary)]">
@@ -189,44 +191,41 @@ export default function Copilot() {
                   : "bg-[var(--bg-elevated)] border border-[var(--border)] text-[var(--text-primary)] shadow-sm"
               }`}
             >
-              {/* Tool Execution Badges */}
-              {msg.toolCalls && msg.toolCalls.length > 0 && (
-                <div className="mb-3.5 space-y-2 border-b border-[var(--border)] pb-3">
-                  <div className="flex items-center gap-1.5 text-[11px] font-bold text-indigo-500 uppercase tracking-wider">
-                    <Cpu size={13} />
-                    Verified Tools Executed ({msg.toolCalls.length})
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {msg.toolCalls.map((tc, idx) => {
-                      const isExpanded = expandedTools[`${msg.id}_${idx}`];
-                      return (
-                        <div key={idx} className="w-full">
-                          <button
-                            onClick={() => toggleToolExpand(msg.id, idx)}
-                            className="flex items-center justify-between w-full text-xs font-mono px-2.5 py-1.5 rounded-lg bg-[var(--bg-primary)] border border-[var(--border)] hover:border-indigo-500/30 text-[var(--text-secondary)] text-left"
-                          >
-                            <span className="flex items-center gap-1.5">
-                              <FileCheck size={12} className="text-emerald-500" />
-                              {tc.name || tc.tool}()
-                            </span>
-                            {isExpanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
-                          </button>
-                          {isExpanded && (
-                            <pre className="mt-1.5 p-2.5 text-[11px] font-mono rounded-lg bg-[var(--bg-primary)] border border-[var(--border)] overflow-x-auto text-[var(--text-secondary)] max-h-48">
-                              {JSON.stringify(tc.result || tc.output || tc, null, 2)}
-                            </pre>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-
               {/* Message Content */}
               <div className="space-y-2.5 whitespace-pre-wrap">
                 {msg.content}
               </div>
+
+              {/* Calculation Trace rendered under every answer */}
+              <CalculationTrace traces={msg.traces} toolCalls={msg.toolCalls} />
+
+              {/* Legacy Raw Tool Output Inspection (optional) */}
+              {msg.toolCalls && msg.toolCalls.length > 0 && (
+                <div className="mt-2.5 space-y-1.5">
+                  {msg.toolCalls.map((tc, idx) => {
+                    const isExpanded = expandedTools[`${msg.id}_${idx}`];
+                    return (
+                      <div key={idx} className="w-full">
+                        <button
+                          onClick={() => toggleToolExpand(msg.id, idx)}
+                          className="flex items-center justify-between w-full text-[11px] font-mono px-2.5 py-1 rounded-lg bg-[var(--bg-primary)] border border-[var(--border)] hover:border-indigo-500/30 text-[var(--text-secondary)] text-left"
+                        >
+                          <span className="flex items-center gap-1.5">
+                            <FileCheck size={11} className="text-emerald-500" />
+                            Raw Output: {tc.name || tc.tool}()
+                          </span>
+                          {isExpanded ? <ChevronUp size={11} /> : <ChevronDown size={11} />}
+                        </button>
+                        {isExpanded && (
+                          <pre className="mt-1.5 p-2.5 text-[11px] font-mono rounded-lg bg-[var(--bg-primary)] border border-[var(--border)] overflow-x-auto text-[var(--text-secondary)] max-h-48">
+                            {JSON.stringify(tc.result || tc.output || tc, null, 2)}
+                          </pre>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
             {msg.role === "user" && (
